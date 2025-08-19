@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오셀로 게임 - LAN 멀티플레이어</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔴⚫ 오셀로 게임</h1>
+            <div class="connection-status" id="connectionStatus">연결되지 않음</div>
+        </header>
+
+        <div class="game-layout">
+            <!-- 게임 보드 -->
+            <div class="board-container">
+                <div class="board" id="gameBoard">
+                    <!-- 8x8 보드가 JavaScript로 생성됩니다 -->
+                </div>
+                <div class="board-info">
+                    <div class="score">
+                        <span>흑돌: <span id="blackScore">2</span></span>
+                        <span>백돌: <span id="whiteScore">2</span></span>
+                    </div>
+                    <div class="turn-info" id="turnInfo">게임 대기 중...</div>
+                </div>
+            </div>
+
+            <!-- 사이드바 -->
+            <div class="sidebar">
+                <!-- 연결 섹션 -->
+                <div class="section">
+                    <h3>서버 연결</h3>
+                    <div class="form-group">
+                        <label for="playerName">이름:</label>
+                        <input type="text" id="playerName" value="Player" placeholder="플레이어 이름">
+                    </div>
+                    <div class="form-group">
+                        <label for="serverUrl">서버:</label>
+                        <input type="text" id="serverUrl" value="localhost:8080" placeholder="서버 주소">
+                    </div>
+                    <button id="connectBtn" class="btn btn-primary">연결</button>
+                </div>
+
+                <!-- 게임 정보 -->
+                <div class="section">
+                    <h3>게임 정보</h3>
+                    <div class="game-info">
+                        <p><strong>현재 플레이어:</strong> <span id="currentPlayerInfo">-</span></p>
+                        <p><strong>나의 색상:</strong> <span id="myColorInfo">-</span></p>
+                        <p><strong>상대방:</strong> <span id="opponentInfo">-</span></p>
+                    </div>
+                </div>
+
+                <!-- 게임 상태 -->
+                <div class="section">
+                    <h3>게임 상태</h3>
+                    <div class="waiting-status" id="waitingStatus">
+                        <p>연결 후 자동으로 매칭됩니다</p>
+                    </div>
+                </div>
+
+                <!-- 게임 로그 -->
+                <div class="section">
+                    <h3>게임 로그</h3>
+                    <div class="game-log" id="gameLog">
+                        <p class="log-entry">게임을 시작하세요!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h3>게임 종료</h3>
+            <p id="gameResult"></p>
+            <button id="newGameBtn" class="btn btn-primary">새 게임</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.2/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
